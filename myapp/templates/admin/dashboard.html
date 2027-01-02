@@ -1,0 +1,192 @@
+{% extends "admin/adminlayout.html" %}
+
+
+{% block admin %}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="card border-0 shadow-lg rounded-5 p-4 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="fw-bold display-5 mb-2">Admin Dashboard</h1>
+                <p class="text-secondary fs-5">
+                    Live overview of sessions, courses, students and fees.
+                </p>
+            </div>
+
+            <div class="col-md-4 text-end">
+                <div class="d-inline-flex align-items-center bg-light rounded-pill px-4 py-3">
+                    <div class="bg-success rounded-circle d-flex justify-content-center align-items-center"
+                        style="width:60px;height:60px;">
+                        <i class="fa-solid fa-user-shield text-white fs-3"></i>
+                    </div>
+
+                    <div class="ms-3 text-start">
+                        <h4 class="fw-bold mb-0">Administrator</h4>
+                        <span class="text-secondary">Biotech Park</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="icon-box">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <h1 class="fw-bold mt-3">{{ total_sessions }}</h1>
+                <h4>Total Sessions</h4>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="icon-box">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <h1 class="fw-bold mt-3">{{ total_courses }}</h1>
+                <h4>Total Courses</h4>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="icon-box">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+
+                <h1 class="fw-bold mt-3">{{ total_students }}</h1>
+                <h4>Total Students</h4>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="icon-box">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+                <h1 class="fw-bold mt-3">{{ pending_count }}</h1>
+                <h4>Pending Verification</h4>
+            </div>
+        </div>
+
+    </div>
+    <div class="row mt-4">
+    <div class="col-lg-6 mb-4">
+        <div class="card dashboard-box p-4 h-100">
+
+            <h2 class="fw-bold mb-4">Verification Summary</h2>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <div class="small-box">
+                        <h1>{{ verified_count }}</h1>
+                        <h4>Verified Students</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="small-box">
+                        <h1>{{ paid_count }}</h1>
+                        <h4>Enrolled / Paid</h4>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+
+        <div class="card dashboard-box p-4">
+
+            <h2 class="fw-bold mb-4">Quick Actions</h2>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'showuser' %}" class="action-btn">
+                        <i class="fa-solid fa-users"></i>
+                        View Students
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'pending_student' %}" class="action-btn">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        Verify Documents
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'addcourse' %}" class="action-btn">
+                        <i class="fa-solid fa-book-medical"></i>
+                        Add Course
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'pending_fees' %}" class="action-btn">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        Fees / Enrolled
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card dashboard-box p-4 mt-4">
+
+    <h2 class="fw-bold mb-4">
+        Recent Admission Activity
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Document Status</th>
+                    <th>Fee Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                {% for i in recent %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.course|default:"-" }}</td>
+                    <td>{% include 'admin/_status_badge.html' with status=i.application_status %}</td>
+                    <td>{% include 'admin/_status_badge.html' with status=i.fees_status %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center text-secondary">No students yet.</td></tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'student/studentlayout.html' %}
+{% block student %}
+<h1>Apply 2-Document Verification</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <p>Enter High School Percentage</p>
+            <input type="text"name="hs_percentage" id="" class="form-control">
+        </div>
+        <div class="col-sm-6">
+            <p>Upload High School Marksheet</p>
+            <input type="file"name="hs_marksheet" id="" class="form-control">
+        </div>
+    </div>
+     <div class="row">
+        <div class="col-sm-6">
+            <p>Enter Inter School Percentage</p>
+            <input type="text"name="inter_percentage" id="" class="form-control">
+        </div>
+        <div class="col-sm-6">
+            <p>Upload Inter School Marksheet</p>
+            <input type="file"name="inter_marksheet" id="" class="form-control">
+        </div>
+    </div>
+      <div class="row">
+        <div class="col-sm-6">
+            <p>upload adhar pic</p>
+            <input type="file"name="adhar_photo" id="" class="form-control">
+        </div>
+        <div class="col-sm-6">
+            <p>Upload profile Pic</p>
+            <input type="file"name="profile_pic" id="" class="form-control">
+        </div>
+    </div>
+     <div class="row">
+        <div class="col-sm-12">
+            <p>upload sign</p>
+            <input type="file"name="sign" id="" class="form-control">
+        </div>
+        <div class="row py-4">
+            <div class="col-sm-12">
+                <input type="submit" class="btn btn-primary w-100">
+            </div>
+        </div>
+       
+</div>
+</form>
+{% endblock %} 

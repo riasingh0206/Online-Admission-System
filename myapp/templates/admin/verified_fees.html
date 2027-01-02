@@ -1,0 +1,31 @@
+{% extends 'admin/adminlayout.html' %}
+{% block title %}Paid Fees | Biotech Park{% endblock %}
+{% block admin %}
+<h1>Paid Fees</h1>
+<p class="text-secondary">Students whose fees have been paid.</p>
+<div class="table-responsive">
+<table class="table">
+    <thead>
+        <tr class="table-dark">
+            <th>Name</th><th>Email</th><th>Mobile</th><th>Documents</th><th>Course</th><th>Session</th><th>Total Fees</th><th>Fees Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in ab %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.emailaddress }}</td>
+            <td>{{ i.contact_no }}</td>
+            <td>{% include 'admin/_status_badge.html' with status=i.application_status %}</td>
+            <td>{{ i.course }}</td>
+            <td>{{ i.session }}</td>
+            <td>{{ i.fees|default:"-" }}</td>
+            <td>{% include 'admin/_status_badge.html' with status=i.fees_status %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-secondary">Nothing here yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

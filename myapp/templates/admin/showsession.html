@@ -1,0 +1,248 @@
+{% extends "admin/adminlayout.html" %}
+{% block admin %}
+
+<style>
+body{
+    background:#eef8f7;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Header */
+
+.page-header{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:55px;
+    font-weight:700;
+    color:#08273d;
+}
+
+.page-header p{
+    color:#666;
+    font-size:20px;
+}
+
+/* Admin Profile */
+
+.profile-box{
+    background:#dff8f7;
+    border-radius:50px;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    float:right;
+}
+
+.profile-icon{
+    width:55px;
+    height:55px;
+    background:#17a7a0;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:15px;
+}
+
+/* Card */
+
+.session-card{
+    background:#fff;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.session-card h2{
+    font-weight:700;
+    color:#08273d;
+}
+
+.add-btn{
+    background:#18a7a0;
+    color:#fff;
+    border-radius:15px;
+    padding:12px 28px;
+    font-weight:600;
+}
+
+.add-btn:hover{
+    background:#148d87;
+    color:#fff;
+}
+
+/* Table */
+
+.table{
+    margin-top:30px;
+}
+
+.table thead th{
+    border:none;
+    color:#556;
+    font-size:20px;
+    padding:18px;
+}
+
+.table tbody td{
+    border:none;
+    padding:18px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.table tbody tr{
+    background:#edf8f8;
+}
+
+.table tbody tr td:first-child{
+    border-radius:15px 0 0 15px;
+}
+
+.table tbody tr td:last-child{
+    border-radius:0 15px 15px 0;
+}
+
+.edit-btn{
+    border:1px solid #18a7a0;
+    color:#18a7a0;
+}
+
+.edit-btn:hover{
+    background:#18a7a0;
+    color:#fff;
+}
+
+.delete-btn{
+    border:1px solid red;
+    color:red;
+}
+
+.delete-btn:hover{
+    background:red;
+    color:#fff;
+}
+</style>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <h1>Show Session</h1>
+
+                <p>View all admission sessions.</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="profile-box">
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="mb-0 fw-bold">Administrator</h4>
+                        <small>Biotech Park</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Card -->
+
+    <div class="session-card">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h2>Session List</h2>
+
+            <a href="{% url 'addsession' %}" class="btn add-btn">
+                <i class="fa-solid fa-plus"></i> Add Session
+            </a>
+
+        </div>
+
+        <table class="table table-borderless align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Session</th>
+                    <th>Created Date</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for i in ab %}
+
+                <tr>
+
+                    <td>{{ i.id }}</td>
+
+                    <td>{{ i.session_name }}</td>
+
+                    <td>{{ i.create_at }}</td>
+
+                    <td>
+
+                        <a href="{% url 'editsession' i.id %}" class="btn edit-btn btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'deletesession' i.id %}" class="btn delete-btn btn-sm">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-4">
+                        No Session Found
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

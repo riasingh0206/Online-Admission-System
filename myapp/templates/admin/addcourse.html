@@ -1,0 +1,199 @@
+
+{% extends 'admin/adminlayout.html' %}
+{% block admin %}
+
+
+<style>
+body{
+    background:#eef8f7;
+    font-family:'Poppins',sans-serif;
+}
+.page-header{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+.page-header h1{
+    font-weight:700;
+    color:#08273d;
+}
+.page-header p{
+    color:#666;
+    font-size:20px;
+}
+
+.profile-box{
+    background:#dff8f7;
+    border-radius:50px;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    float:right;
+}
+.profile-icon{
+    width:55px;
+    height:55px;
+    background:#17a2a0;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    margin-right:15px;
+}
+.form-card{
+    background:#fff;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+.form-card h2{
+    font-weight:700;
+    margin-bottom:30px;
+    color:#08273d;
+}
+label{
+    font-weight:600;
+    color:#08273d;
+    margin-bottom:8px;
+}
+.form-control,.form-select{
+    height:48px;
+    border-radius:10px;
+}
+.btn-save{
+    background:#17b4a7;
+    color:white;
+    padding:12px 30px;
+    border:none;
+    border-radius:15px;
+    font-weight:600;
+}
+.btn-save:hover{
+    background:#12998e;
+    color:#fff;
+}
+.btn-show{
+    background:#12231c;
+    color:white;
+    padding:12px 30px;
+    border-radius:15px;
+    font-weight:600;
+}
+.btn-show:hover{
+    color:white;
+}
+</style>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+                <h1>Add Course</h1>
+                <p>Create new course with session, duration and fees.</p>
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="profile-box">
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="mb-0 fw-bold">Administrator</h4>
+                        <small>Biotech Park</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+
+
+        <h2>Add New Course</h2>
+
+        <form action="{% url 'addcourse' %}" method="post">
+            {% csrf_token %}
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+                    <label>Session</label>
+
+                    <select class="form-select" name="session_name">
+
+                        <option value="">Select Session</option>
+
+                        {% for i in ab %}
+                        <option value="{{i.session_name}}">
+                            {{i.session_name}}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label>Course Name</label>
+
+                    <input type="text"
+                           name="course_name"
+                           class="form-control">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label>Duration</label>
+
+                    <input type="text"
+                           name="duration"
+                           class="form-control"
+                           placeholder="Example: 6 Months">
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label>Fees</label>
+
+                    <input type="text"
+                           name="course_fees"
+                           class="form-control">
+
+                </div>
+
+                <div class="col-12">
+
+                    <button class="btn btn-save" type="submit">
+                        Save Course
+                    </button>
+
+                    <a href="{% url 'showcourse' %}" class="btn btn-show ms-2">
+                        Show Courses
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

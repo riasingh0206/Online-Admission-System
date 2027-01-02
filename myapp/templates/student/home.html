@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Biotech Park Admission Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7faf7;
+}
+
+#mentor{
+    width:100%;
+    padding:90px 0;
+}
+
+.container{
+    width:86%;
+    margin:auto;
+}
+
+.small-title{
+    display:block;
+    color:#b88318;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+#mentor h1{
+    font-size:58px;
+    color:#052b2b;
+    font-weight:700;
+    margin-bottom:55px;
+}
+
+.cards{
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+
+    width:calc(25% - 23px);
+    min-height:370px;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:40px 25px;
+
+    text-align:center;
+
+    border:1px solid #edf2ef;
+
+    box-shadow:
+    0 10px 35px rgba(7,82,66,.08);
+
+    transition:.45s;
+}
+
+.card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:
+    0 25px 60px rgba(7,82,66,.18);
+
+}
+
+.image{
+
+    width:180px;
+    height:180px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    border:8px solid #eef7f3;
+
+    overflow:hidden;
+
+    margin-bottom:28px;
+
+    transition:.4s;
+}
+
+.image img{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.card:hover .image{
+
+    border-color:#d8eee5;
+
+}
+
+.card h2{
+
+    color:#053c39;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+    line-height:32px;
+
+}
+
+.card p{
+
+    color:#565656;
+
+    font-size:18px;
+
+    line-height:30px;
+
+}
+
+.card span{
+
+    display:block;
+
+    color:#565656;
+
+    font-size:18px;
+
+    line-height:30px;
+
+}
+
+@media(max-width:1200px){
+
+.card{
+
+    width:calc(50% - 15px);
+
+}
+
+}
+
+@media(max-width:768px){
+
+#mentor{
+
+    padding:60px 0;
+
+}
+
+.container{
+
+    width:92%;
+
+}
+
+#mentor h1{
+
+    font-size:40px;
+
+}
+
+.card{
+
+    width:100%;
+
+}
+
+.image{
+
+    width:160px;
+    height:160px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.small-title{
+
+    font-size:13px;
+
+}
+
+#mentor h1{
+
+    font-size:32px;
+
+}
+
+.card{
+
+    padding:30px 18px;
+
+}
+
+.card h2{
+
+    font-size:20px;
+
+}
+
+.card p,
+.card span{
+
+    font-size:16px;
+
+}
+
+.image{
+
+    width:145px;
+    height:145px;
+
+}
+
+}
+
+.copyright{
+    width:90%;
+    margin:auto;
+    margin-top:35px;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,.15);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.copyright p{
+    color:#ddd;
+    font-size:17px;
+}
+
+.social{
+    display:flex;
+    gap:12px;
+}
+
+.social a{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    text-decoration:none;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:.35s;
+}
+
+.social a:hover{
+    background:#e4b44d;
+    color:#063b2a;
+    transform:translateY(-5px);
+}
+.top-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+
+    width:50px;
+    height:50px;
+
+    background:#e4b44d;
+    color:#063b2a;
+
+    border-radius:50%;
+    text-decoration:none;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+
+    transition:.35s;
+}
+
+.top-btn:hover{
+    transform:translateY(-6px);
+    background:#fff;
+}
+@media(max-width:1200px){
+
+.client-card{
+    min-width:45%;
+}
+
+}
+
+@media(max-width:992px){
+
+.clients h2{
+    font-size:38px;
+}
+
+.client-card{
+    min-width:47%;
+    height:180px;
+}
+
+.client-card h3{
+    font-size:28px;
+}
+
+.footer{
+    gap:35px;
+}
+
+.footer-box{
+    min-width:45%;
+}
+
+.footer-box h3{
+    font-size:28px;
+}
+
+.footer-box p,
+.footer-box ul li{
+    font-size:18px;
+    line-height:30px;
+}
+
+}
+
+@media(max-width:768px){
+
+.clients{
+    padding:50px 0;
+}
+
+.clients h2{
+    font-size:30px;
+    text-align:center;
+}
+
+.client-card{
+    min-width:100%;
+}
+
+.footer{
+    flex-direction:column;
+}
+
+.footer-box{
+    width:100%;
+}
+
+.copyright{
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+}
+
+}
+
+@media(max-width:480px){
+
+.clients h2{
+    font-size:26px;
+}
+
+.client-card{
+    height:150px;
+}
+
+.client-card h3{
+    font-size:22px;
+}
+
+.logo-circle{
+    width:60px;
+    height:60px;
+}
+
+.logo-circle i{
+    font-size:24px;
+}
+
+.footer-box h3{
+    font-size:24px;
+}
+
+.footer-box p,
+.footer-box ul li{
+    font-size:16px;
+}
+
+.social a{
+    width:38px;
+    height:38px;
+}
+
+.top-btn{
+    width:45px;
+    height:45px;
+}
+
+}
+.clients{
+    width:100%;
+    padding:70px 0;
+    background:#fff;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.clients h2{
+    font-size:48px;
+    font-weight:700;
+    color:#072c2a;
+    margin-bottom:40px;
+}
+
+.client-box{
+    display:flex;
+    justify-content:space-between;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.client-card{
+    flex:1;
+    min-width:240px;
+    height:230px;
+    background:#fff;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.4s;
+    border:1px solid #edf0ef;
+}
+
+.client-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+}
+
+.client-card h3{
+    font-size:36px;
+    color:#083d39;
+    font-weight:700;
+    text-align:center;
+}
+footer{
+    background:#063b2a;
+    color:#fff;
+    padding:70px 0 25px;
+}
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.footer-box{
+    flex:1;
+    min-width:220px;
+}
+
+.logo-circle{
+    width:70px;
+    height:70px;
+    background:#e4b44d;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.logo-circle i{
+    font-size:30px;
+    color:#063b2a;
+}
+
+.footer-box h3{
+    font-size:34px;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.footer-box p{
+    font-size:22px;
+    line-height:38px;
+    color:#e6e6e6;
+}
+
+.footer-box ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-box ul li{
+    margin:18px 0;
+    font-size:22px;
+}
+
+.footer-box ul li a{
+    text-decoration:none;
+    color:#fff;
+    transition:.3s;
+}
+
+.footer-box ul li a:hover{
+    color:#f5c24f;
+    padding-left:8px;
+}
+
+.contact li i{
+    color:#f5c24f;
+    margin-right:12px;
+    width:25px;
+}
+
+.footer::after{
+    content:"";
+    width:100%;
+    height:1px;
+    background:rgba(255,255,255,.15);
+    margin-top:40px;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f8f9fa;
+overflow-x:hidden;
+}
+.top-bar{
+background:#08251d;
+color:white;
+padding:10px 0;
+font-size:15px;
+}
+
+.top-bar i{
+color:#fff;
+margin-right:8px;
+}
+
+.top-bar span{
+margin-right:25px;
+}
+.navbar{
+background:white;
+padding:18px 0;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.logo-box{
+display:flex;
+align-items:center;
+}
+
+.logo-circle{
+
+width:60px;
+height:60px;
+border-radius:50%;
+background:#0d6b4d;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:28px;
+margin-right:15px;
+
+}
+
+.logo-title{
+
+font-size:34px;
+font-weight:700;
+color:#0d5139;
+line-height:30px;
+
+}
+
+.logo-sub{
+
+font-size:17px;
+color:#666;
+
+}
+
+.nav-link{
+
+font-size:20px;
+font-weight:600;
+color:#222 !important;
+margin:0 15px;
+transition:.3s;
+
+}
+
+.nav-link:hover{
+
+color:#0d6b4d !important;
+
+}
+
+.login-btn{
+
+background:#f2c24f;
+color:#111;
+padding:14px 35px;
+border-radius:50px;
+font-size:20px;
+font-weight:700;
+text-decoration:none;
+transition:.4s;
+
+}
+
+.login-btn:hover{
+
+background:#0d6b4d;
+color:white;
+
+}
+.hero{
+
+padding:90px 0;
+background:linear-gradient(135deg,#07553d,#1d7d57);
+color:white;
+min-height:850px;
+
+}
+
+.tag{
+
+display:inline-block;
+padding:14px 30px;
+border:1px solid rgba(255,255,255,.25);
+border-radius:40px;
+font-size:20px;
+margin-bottom:35px;
+background:rgba(255,255,255,.08);
+
+}
+
+.hero h1{
+
+font-size:72px;
+font-weight:800;
+line-height:85px;
+margin-bottom:30px;
+
+}
+
+.hero p{
+
+font-size:24px;
+line-height:42px;
+color:#e9e9e9;
+
+}
+
+.btn-main{
+
+display:inline-block;
+margin-top:35px;
+background:#f2c24f;
+padding:18px 45px;
+border-radius:50px;
+text-decoration:none;
+font-size:22px;
+font-weight:700;
+color:#111;
+transition:.4s;
+
+}
+
+.btn-main:hover{
+
+background:white;
+
+}
+
+.btn-outline-custom{
+
+display:inline-block;
+margin-left:20px;
+margin-top:35px;
+border:2px solid rgba(255,255,255,.4);
+padding:18px 45px;
+border-radius:50px;
+color:white;
+font-size:22px;
+font-weight:700;
+text-decoration:none;
+
+}
+
+.btn-outline-custom:hover{
+
+background:white;
+color:#111;
+
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+.feature-section{
+    width:90%;
+    margin:70px auto;
+}
+.top-box{
+    width:100%;
+    background:#009245;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:35px 25px;
+    color:white;
+    margin-bottom:70px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.item{
+    width:24%;
+    text-align:center;
+}
+
+.item h2{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.item p{
+    font-size:17px;
+    opacity:.9;
+}
+.heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.heading span{
+    color:#009245;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:2px;
+}
+
+.heading h1{
+    font-size:42px;
+    color:#222;
+    margin-top:10px;
+    font-weight:700;
+}
+.card-container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:23.5%;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card h3{
+    text-align:center;
+    padding:20px;
+    font-size:22px;
+    color:#333;
+}
+.workflow{
+
+background:rgba(255,255,255,.15);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.2);
+
+}
+
+.workflow h2{
+
+font-size:48px;
+font-weight:700;
+margin-bottom:30px;
+
+}
+
+.step{
+
+background:rgba(255,255,255,.12);
+padding:22px;
+border-radius:15px;
+margin-bottom:18px;
+display:flex;
+align-items:center;
+
+}
+
+.number{
+
+width:48px;
+height:48px;
+background:#f2c24f;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:700;
+color:#111;
+margin-right:18px;
+
+}
+
+.step span{
+
+font-size:22px;
+
+}
+.card{
+    position:relative;
+}
+
+.card img{
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.card h3{
+    transition:.4s;
+}
+
+.card:hover h3{
+    color:#009245;
+}
+.item{
+    transition:.4s;
+}
+
+.item:hover{
+    transform:translateY(-8px);
+}
+
+.item h2{
+    transition:.4s;
+}
+
+.item:hover h2{
+    color:#ffe600;
+}
+
+/* Responsive */
+
+@media(max-width:1200px){
+
+.card{
+    width:48%;
+    margin-bottom:30px;
+}
+
+.item{
+    width:48%;
+    margin:15px 0;
+}
+
+.top-box{
+    flex-wrap:wrap;
+}
+
+}
+
+@media(max-width:768px){
+
+.feature-section{
+    width:95%;
+}
+
+.top-box{
+    flex-direction:column;
+    padding:25px;
+}
+
+.item{
+    width:100%;
+    margin:18px 0;
+}
+
+.heading h1{
+    font-size:32px;
+}
+
+.card{
+    width:100%;
+    margin-bottom:25px;
+}
+
+.card img{
+    height:240px;
+}
+
+}
+
+@media(max-width:480px){
+
+.heading span{
+    font-size:14px;
+}
+
+.heading h1{
+    font-size:26px;
+}
+
+.item h2{
+    font-size:24px;
+}
+
+.item p{
+    font-size:15px;
+}
+
+.card h3{
+    font-size:19px;
+}
+
+.card img{
+    height:220px;
+}
+
+}
+.services{
+    width:90%;
+    margin:80px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:50px;
+}
+
+.services-left{
+    width:50%;
+}
+
+.services-right{
+    width:45%;
+}
+
+.services-right img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.sub-title{
+    color:#b8860b;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.services h2{
+    font-size:48px;
+    margin:15px 0 40px;
+    color:#0d2b21;
+}
+
+.accordion{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.acc-item{
+    border-bottom:1px solid #eee;
+}
+
+.acc-item:last-child{
+    border-bottom:none;
+}
+
+.acc-item button{
+    width:100%;
+    padding:25px;
+    border:none;
+    background:#fff;
+    font-size:24px;
+    font-weight:700;
+    text-align:left;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+}
+
+.content{
+    display:none;
+    padding:0 25px 25px;
+    color:#666;
+    font-size:17px;
+    line-height:28px;
+}
+
+.acc-item.active .content{
+    display:block;
+}
+
+.acc-item button:hover{
+    background:#f8f8f8;
+}
+
+@media(max-width:992px){
+
+.services{
+    flex-direction:column;
+}
+
+.services-left,
+.services-right{
+    width:100%;
+}
+
+.services h2{
+    font-size:35px;
+}
+
+}
+
+@media(max-width:576px){
+
+.services h2{
+    font-size:28px;
+}
+
+.acc-item button{
+    font-size:18px;
+    padding:18px;
+}
+
+.content{
+    font-size:15px;
+}
+
+}
+.news-section{
+    width:90%;
+    margin:80px auto;
+}
+
+.small-title{
+    color:#d69b00;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.news-section h2{
+    font-size:38px;
+    color:#222;
+    margin:10px 0 35px;
+}
+
+.news-box{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.news-card{
+    width:23%;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.news-card:hover{
+    transform:translateY(-10px);
+}
+
+.news-card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.news-card:hover img{
+    transform:scale(1.08);
+}
+
+.news-content{
+    padding:18px;
+}
+
+.news-content p{
+    font-size:15px;
+    line-height:24px;
+    color:#333;
+    font-weight:600;
+}
+
+@media(max-width:992px){
+
+.news-card{
+    width:48%;
+    margin-bottom:20px;
+}
+
+}
+
+@media(max-width:768px){
+
+.news-card{
+    width:100%;
+}
+
+.news-section h2{
+    font-size:30px;
+}
+
+}
+.course-section{
+    width:90%;
+    margin:80px auto;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h2{
+    font-size:38px;
+    color:#183153;
+}
+
+.course-box{
+    display:flex;
+    gap:25px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.course-card{
+    width:260px;
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    transition:.4s;
+    position:relative;
+}
+
+.course-card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    background:#0f8b62;
+    color:#fff;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.course-card h3{
+    font-size:20px;
+    margin-bottom:10px;
+    color:#183153;
+}
+
+.course-card p{
+    color:#666;
+    line-height:24px;
+    margin-bottom:20px;
+}
+
+.price{
+    background:#f8c94b;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:bold;
+    color:#183153;
+}
+
+@media(max-width:992px){
+
+.course-card{
+    width:45%;
+}
+
+}
+
+@media(max-width:768px){
+
+.course-card{
+    width:100%;
+}
+
+.title h2{
+    font-size:28px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+<div class="top-bar">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<i class="fa-solid fa-building-columns"></i>
+
+Biotech Park Admission Portal
+
+</div>
+
+<div class="col-lg-6 text-end">
+
+<span>
+
+<i class="fa-solid fa-envelope"></i>
+
+info@biotechpark.org.in
+
+</span>
+
+<span>
+
+<i class="fa-solid fa-phone"></i>
+
++91-0000000000
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand logo-box" href="{% url 'home' %}">
+
+<div class="logo-circle">
+
+<i class="fa-solid fa-seedling"></i>
+
+</div>
+
+<div>
+
+<div class="logo-title">
+
+Biotech Park
+
+</div>
+
+<div class="logo-sub">
+
+Online Admission Portal
+
+</div>
+
+</div>
+
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse"
+id="menu">
+
+<ul class="navbar-nav ms-auto align-items-center">
+
+<li class="nav-item">
+
+<a class="nav-link" href="{% url 'home' %}">Home</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="{% url 'availcourses' %}">Courses</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="{% url 'about' %}">About</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="{% url 'contact' %}">Contact</a>
+
+</li>
+
+<li class="nav-item ms-3">
+
+<a href="{% url 'login' %}" class="login-btn">
+
+Login
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+
+<div class="tag">
+<i class="fa-solid fa-seedling"></i>
+Admission Open 2026-27
+</div>
+
+<h1>
+Biotech Park Online
+<br>
+Admission Portal
+</h1>
+
+<p>
+
+A secure, modern and premium admission platform for
+student registration, document verification,
+course enrollment and fee payment tracking.
+
+</p>
+
+<a href="{% url 'login' %}" class="btn-main">
+<i class="fa-solid fa-right-to-bracket"></i>
+&nbsp;
+Login
+</a>
+
+<a href="{% url 'adminlogin' %}" class="btn-outline-custom">
+<i class="fa-solid fa-lock"></i>
+&nbsp;
+Admin Portal
+</a>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="col-lg-5">
+
+<div class="workflow">
+
+<h2>
+Admission Workflow
+</h2>
+
+<div class="step">
+
+<div class="number">
+1
+</div>
+
+<span>
+Student credentials issued by admin
+</span>
+
+</div>
+
+<div class="step">
+
+<div class="number">
+2
+</div>
+
+<span>
+Student fills basic information
+</span>
+
+</div>
+
+<div class="step">
+
+<div class="number">
+3
+</div>
+
+<span>
+Documents are uploaded securely
+</span>
+
+</div>
+
+<div class="step">
+
+<div class="number">
+4
+</div>
+
+<span>
+Admin verifies application details
+</span>
+
+</div>
+
+<div class="step">
+
+<div class="number">
+5
+</div>
+
+<span>
+Fee payment and enrollment completion
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="feature-section">
+
+    <div class="top-box">
+
+        <div class="item">
+            <h2>100%</h2>
+            <p>Online Process</p>
+        </div>
+
+        <div class="item">
+            <h2>Secure</h2>
+            <p>Student Login</p>
+        </div>
+
+        <div class="item">
+            <h2>Fast</h2>
+            <p>Verification</p>
+        </div>
+
+        <div class="item">
+            <h2>Track</h2>
+            <p>Payment Status</p>
+        </div>
+
+    </div>
+
+    <div class="heading">
+
+        <span>FACILITIES</span>
+
+        <h1>We Cover The Whole Spectrum</h1>
+
+    </div>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="https://picsum.photos/seed/biotech-lab-1/800/500">
+            <h3>Modern Infrastructure</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/seed/biotech-lab-2/800/500">
+            <h3>Hi-Tech Laboratories</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/seed/biotech-lab-3/800/500">
+            <h3>Skill Development</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/seed/biotech-lab-4/800/500">
+            <h3>Clean Environment</h3>
+        </div>
+
+    </div>
+
+</section>
+<section class="services">
+
+    <div class="services-left">
+
+        <span class="sub-title">SERVICES</span>
+
+        <h2>Agriculture Services Industry</h2>
+
+        <div class="accordion">
+
+            <div class="acc-item ">
+                <button>1. Agriculture & Health </button>
+                <div class="content">
+                    We provide modern agriculture techniques, crop management,
+                    irrigation support and healthcare awareness for farmers.
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <button>2. Chemical & Metrical </button>
+                <div class="content">
+                    Chemical testing, fertilizer guidance and laboratory
+                    services for better agricultural production.
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <button>3. Soil Analysis </button>
+                <div class="content">
+                    Complete soil testing with reports and recommendations.
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <button>4. Organic Farming  </button>
+                <div class="content">
+                    Promote eco-friendly farming and organic cultivation.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="services-right">
+
+        <img src="https://picsum.photos/seed/agriculture-biotech/1000/650" alt="service" class="mt-5 bg-danger">
+
+    </div>
+
+</section>
+<section id="mentor">
+
+    <div class="container">
+
+        <span class="small-title">LEADERSHIP</span>
+
+        <h1>Our Mentors</h1>
+
+        <div class="cards">
+            <div class="card">
+
+                <div class="image">
+
+                    <img src="https://biotechpark.softproindia.in/Content/images/Govermer.jpg">
+
+                </div>
+
+                <h2>Smt. Anandiben Patel</h2>
+
+                <p>Hon'ble Governor</p>
+
+                <span>Uttar Pradesh</span>
+
+            </div>
+            <div class="card">
+
+                <div class="image">
+
+                    <img src="https://biotechpark.softproindia.in/Content/images/yogiji.jpg">
+
+                </div>
+
+                <h2>Shri Yogi Adityanath</h2>
+
+                <p>Hon'ble Chief Minister</p>
+
+                <span>Uttar Pradesh</span>
+
+            </div>
+            <div class="card">
+
+                <div class="image">
+
+                    <img src="https://biotechpark.softproindia.in/Content/images/Minister2.jpg">
+
+                </div>
+
+                <h2>Shri Anil Kumar</h2>
+
+                <p>Hon'ble Cabinet Minister</p>
+
+                <span>DST, GoUP</span>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section class="news-section">
+
+    <span class="small-title">UPDATES</span>
+
+    <h2>Latest News And Updates</h2>
+
+    <div class="news-box">
+
+        <div class="news-card">
+            <img src="https://picsum.photos/seed/news-1/800/500" alt="">
+            <div class="news-content">
+                <p>Workshop and training activities for biotechnology students.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://picsum.photos/seed/news-2/800/500" alt="">
+            <div class="news-content">
+                <p>Students visited Biotech Park and interacted with incubatees.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://picsum.photos/seed/news-3/800/500" alt="">
+            <div class="news-content">
+                <p>Research programme launched in advanced biotechnology area.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://picsum.photos/seed/news-4/800/500" alt="">
+            <div class="news-content">
+                <p>New skill development programme admission is now open.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section class="course-section">
+
+    <div class="title">
+        <h2>Available Training & Admission Courses</h2>
+    </div>
+
+    <div class="course-box">
+
+        <div class="course-card">
+            <div class="icon">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+
+            <h3>Plant Tissue Culture</h3>
+
+            <p>Professional biotechnology training programme.</p>
+
+            <div class="price">
+                ₹10,000
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">
+                <i class="fa-solid fa-microscope"></i>
+            </div>
+
+            <h3>Biofertilizer Training</h3>
+
+            <p>Industrial level practical training.</p>
+
+            <div class="price">
+                ₹8,000
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <h3>Agriculture Biotechnology</h3>
+
+            <p>Advanced agriculture laboratory course.</p>
+
+            <div class="price">
+                ₹14,000
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="icon">
+                <i class="fa-solid fa-dna"></i>
+            </div>
+
+            <h3>Microbiology</h3>
+
+            <p>Complete microbiology practical sessions.</p>
+
+            <div class="price">
+                ₹12,000
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section class="clients">
+
+    <div class="container">
+
+        <h2>Our Clients</h2>
+
+        <div class="client-box">
+
+            <div class="client-card">
+                <h3>Green Vision</h3>
+            </div>
+
+            <div class="client-card">
+                <h3>Arboreal</h3>
+            </div>
+
+            <div class="client-card">
+                <h3>Helixion Biosciences</h3>
+            </div>
+
+            <div class="client-card">
+                <h3>Food & Biosciences</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<footer>
+
+    <div class="container footer">
+
+        <div class="footer-box">
+
+            <div class="logo-circle">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+            <h3>Biotech Park</h3>
+
+            <p>
+                A premium online admission portal for student registration,
+                document verification, course enrollment and fee tracking.
+            </p>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="{% url 'home' %}">Home</a></li>
+
+                <li><a href="{% url 'availcourses' %}">Courses</a></li>
+
+                <li><a href="{% url 'about' %}">About</a></li>
+
+                <li><a href="{% url 'login' %}">Login</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Portal Access</h3>
+
+            <ul>
+
+                <li><a href="{% url 'login' %}">Login</a></li>
+
+                <li><a href="{% url 'adminlogin' %}">Admin Portal</a></li>
+
+                <li><a href="{% url 'availcourses' %}">Available Courses</a></li>
+
+                <li><a href="{% url 'about' %}">Verification Process</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Contact Info</h3>
+
+            <ul class="contact">
+
+                <li><i class="fa-solid fa-location-dot"></i> Biotech Park, Lucknow</li>
+
+                <li><i class="fa-solid fa-envelope"></i> info@biotechpark.org.in</li>
+
+                <li><i class="fa-solid fa-phone"></i> +91-0000000000</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</footer>
+<div class="copyright">
+
+    <p>© 2026 Biotech Park. All Rights Reserved.</p>
+
+    <div class="social">
+
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+    </div>
+
+</div>
+
+<a href="#" class="top-btn">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+</body>
+</html>

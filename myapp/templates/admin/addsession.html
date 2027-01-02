@@ -1,0 +1,186 @@
+{% extends "admin/adminlayout.html" %}
+{% block admin %}
+
+<style>
+body{
+    background:#eef8f7;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Header */
+.page-header{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:35px;
+}
+
+.page-header h1{
+    font-size:55px;
+    font-weight:700;
+    color:#08273d;
+}
+
+.page-header p{
+    font-size:20px;
+    color:#666;
+}
+
+/* Profile */
+.profile-box{
+    background:#dff8f7;
+    border-radius:50px;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    float:right;
+}
+
+.profile-icon{
+    width:55px;
+    height:55px;
+    background:#18a7a0;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-right:15px;
+}
+
+/* Card */
+.session-card{
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.session-card h2{
+    font-weight:700;
+    color:#08273d;
+    margin-bottom:30px;
+}
+
+label{
+    font-size:18px;
+    font-weight:600;
+    color:#08273d;
+    margin-bottom:10px;
+}
+
+.form-control{
+    height:48px;
+    border-radius:10px;
+}
+
+.btn-save{
+    background:#18a35c;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:10px 28px;
+    font-weight:600;
+}
+
+.btn-save:hover{
+    background:#13824a;
+    color:white;
+}
+
+.btn-clear{
+    background:#6c757d;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:10px 28px;
+    font-weight:600;
+}
+
+.btn-clear:hover{
+    background:#5b636a;
+    color:white;
+}
+</style>
+
+<div class="container-fluid p-4">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <h1>Add Session</h1>
+
+                <p>Create admission session from this page.</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="profile-box">
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 class="mb-0 fw-bold">Administrator</h4>
+                        <small>Biotech Park</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Form Card -->
+
+    <div class="session-card">
+
+        <h2>Add New Session</h2>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-4">
+
+                <label>Session Name</label>
+
+                <input type="text"
+                       name="session_name"
+                       class="form-control"
+                       placeholder="Example: 2026-27"
+                       required>
+
+            </div>
+
+            <!-- Hidden Date Field -->
+            <input type="hidden" name="create_at">
+
+            <button type="submit" class="btn btn-save">
+                Save Session
+            </button>
+
+            <button type="reset" class="btn btn-clear ms-2">
+                Clear
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

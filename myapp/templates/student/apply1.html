@@ -1,0 +1,198 @@
+{% extends 'student/studentlayout.html' %}
+
+{% block student %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="card shadow-lg border-0 rounded-4 mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <div>
+                <h1 class="fw-bold">Apply Now</h1>
+                
+            </div>
+
+            <div class="bg-light rounded-pill px-4 py-2">
+
+                <h5 class="mb-0 fw-bold">
+                    Administrator
+                </h5>
+
+                <small class="text-muted">
+                    Biotech Park
+                </small>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Form Card -->
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="fw-bold mb-2">
+                 Login and personal details.
+            </h2>
+
+            
+               
+             
+
+            <form method="post"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Name</label>
+
+                      <input
+type="text"
+class="form-control"
+name="name"
+value="{{data.name}}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Email</label>
+
+                        <input
+                        type="email"
+                        class="form-control"
+                        name="emailaddress" value="{{data.emailaddress}}" readonly>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Mobile No</label>
+
+                        <input
+                        type="text"
+                        class="form-control"
+                      value="{{data.contact_no}}">
+
+                    </div>
+
+
+
+                   
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Father Name</label>
+
+                        <input
+                        type="text"
+                        class="form-control"
+                        name="f_name" value="{{data.f_name}}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Mother Name</label>
+
+                        <input
+                        type="text"
+                        class="form-control"
+                        name="m_name" value="{{data.m_name}}">
+
+                    </div>
+                         <div class="col-md-6 mb-3">
+
+                        <label>Aadhaar Number</label>
+
+                        <input
+                        type="text"
+                        class="form-control"
+                        name="adhar_no" value="{{data.adhar_no}}">
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label>Address</label>
+
+                        <textarea
+                        class="form-control"
+                        rows="3"
+                        name="address" >{{ data.address }}</textarea>
+
+                    </div>
+                                   
+
+                 
+
+
+             
+
+                <hr>
+
+                
+                <h4 class="fw-bold mb-3">
+                    Course Details
+                </h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+<h6>Course</h6>
+                        <select class="form-select" name="course">
+    <option value="" selected disabled>Select Course</option>
+    {% for i in ab %}
+    <option value="{{ i.course_name }}">{{ i.course_name }}</option>
+    {% endfor %}
+</select>
+ 
+  <div class="col-md-6 mb-3">
+ 
+ <h6>Session</h6>
+                    <select class="form-select" name="session">
+    <option value="" selected disabled>Select Session</option>
+    {% for i in ad %}
+    <option value="{{ i.session_name }}">{{ i.session_name }}</option>
+    {% endfor %}
+</select>
+                    </div>
+
+                </div> 
+                
+                   
+
+                <hr>
+
+            
+
+                        <div class="mt-4">
+
+                    <button
+                    type="submit"
+                    class="btn btn-success btn-lg px-5" href="{% url 'apply1' %}">
+
+                        Apply 
+
+                    </button>
+
+                    
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

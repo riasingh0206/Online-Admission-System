@@ -1,0 +1,39 @@
+{% extends 'student/studentlayout.html' %}
+{% block student %}
+<h2 class="fw-bold mb-1">Welcome, {{ student.name }} 👋</h2>
+<p class="text-secondary mb-4">Track your admission progress here.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-xl-3"><div class="card h-100 shadow-sm"><div class="card-body">
+    <div class="text-secondary small">Course</div><div class="fw-bold">{{ student.course|default:"Not selected" }}</div></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100 shadow-sm"><div class="card-body">
+    <div class="text-secondary small">Session</div><div class="fw-bold">{{ student.session|default:"Not selected" }}</div></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100 shadow-sm"><div class="card-body">
+    <div class="text-secondary small">Application</div><div>{% include 'admin/_status_badge.html' with status=student.application_status %}</div></div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="card h-100 shadow-sm"><div class="card-body">
+    <div class="text-secondary small">Fees</div><div>{% include 'admin/_status_badge.html' with status=student.fees_status %}</div></div></div></div>
+</div>
+
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <h5 class="fw-bold mb-3">Your progress</h5>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">{% if student.f_name %}✅{% else %}⬜{% endif %} Step 1: Fill basic details</li>
+    <li class="list-group-item">{% if student.hs_marksheet %}✅{% else %}⬜{% endif %} Step 2: Upload documents</li>
+    <li class="list-group-item">{% if student.application_status == 'Approved' %}✅{% elif student.application_status == 'Rejected' %}❌{% else %}⬜{% endif %} Step 3: Admin approval</li>
+    <li class="list-group-item">{% if student.fees_status == 'Paid' %}✅{% else %}⬜{% endif %} Step 4: Pay fees</li>
+  </ul>
+</div></div>
+
+{% if not student.hs_marksheet %}
+  <a href="{% url 'apply1' %}" class="btn btn-success btn-lg">Start / continue application</a>
+{% elif student.application_status == 'Rejected' %}
+  <div class="alert alert-danger">Your application was rejected. Please check your details and documents and apply again.</div>
+  <a href="{% url 'apply1' %}" class="btn btn-success btn-lg">Update application</a>
+{% elif student.application_status == 'Approved' and student.fees_status != 'Paid' %}
+  <a href="{% url 'student_fees_payment' %}" class="btn btn-success btn-lg">Pay fees now</a>
+{% elif student.fees_status == 'Paid' %}
+  <a href="{% url 'student_enrolled_course' %}" class="btn btn-success btn-lg">View enrolled course</a>
+{% else %}
+  <div class="alert alert-warning mb-0">Your documents are submitted. Please wait for admin approval.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "admin/adminlayout.html" %}
+{% block admin %}
+
+<div class="modal fade show" id="editModal" tabindex="-1" style="display:block; background:rgba(0,0,0,.45);">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content rounded-4 border-0">
+
+            <!-- Header -->
+            <div class="modal-header bg-success text-white py-4">
+
+                <h2 class="modal-title fw-bold">
+                    Edit Session
+                </h2>
+
+                <a href="{% url 'showsession' %}"
+                   class="btn-close btn-close-white" ></a>
+
+            </div>
+
+            <!-- Body -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="modal-body p-4">
+
+
+                    <label class="fw-bold fs-4 mb-3">
+                        Session Name
+                    </label>
+
+                    <input type="text"
+                           name="session_name"
+                           value="{{ab.session_name}}"
+                           class="form-control form-control-lg"
+                           placeholder="2024-2025">
+
+                    <!-- Hidden Date -->
+                    <input type="hidden"
+                           name="create_at"
+                           value="{{ab.create_at}}">
+
+                </div>
+
+                <!-- Footer -->
+
+                <div class="modal-footer">
+
+                    <a href="{% url 'showsession' %}"
+                       class="btn btn-secondary btn-lg px-4">
+                        Close
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success btn-lg px-4">
+                        Update Session
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'admin/adminlayout.html' %}
+{% block title %}Review {{ data.name }} | Biotech Park{% endblock %}
+{% block admin %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Review Application</h1>
+    <a href="{% url 'reviewstudent' %}" class="btn btn-outline-dark">&larr; Back</a>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      {% if data.profile_pic %}
+        <img src="{{ data.profile_pic.url }}" alt="Profile photo" width="80" height="80" style="border-radius:50%;object-fit:cover;">
+      {% else %}
+        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center" style="width:80px;height:80px;border-radius:50%;font-size:30px;">👤</div>
+      {% endif %}
+      <div>
+        <h3 class="mb-1">{{ data.name }}</h3>
+        <div class="text-secondary">{{ data.emailaddress }} &bull; {{ data.contact_no }}</div>
+        <div class="mt-1">Application: {% include 'admin/_status_badge.html' with status=data.application_status %}</div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6"><strong>Father's name:</strong> {{ data.f_name|default:"-" }}</div>
+      <div class="col-md-6"><strong>Mother's name:</strong> {{ data.m_name|default:"-" }}</div>
+      <div class="col-md-6"><strong>Address:</strong> {{ data.address|default:"-" }}</div>
+      <div class="col-md-6"><strong>Aadhaar no:</strong> {{ data.adhar_no|default:"-" }}</div>
+      <div class="col-md-6"><strong>Course:</strong> {{ data.course|default:"-" }}</div>
+      <div class="col-md-6"><strong>Session:</strong> {{ data.session|default:"-" }}</div>
+      <div class="col-md-6"><strong>High school %:</strong> {{ data.hs_percentage|default:"-" }}</div>
+      <div class="col-md-6"><strong>Intermediate %:</strong> {{ data.inter_percentage|default:"-" }}</div>
+    </div>
+
+    <hr>
+    <h5 class="mb-3">Documents</h5>
+    <ul class="list-group mb-4">
+      <li class="list-group-item d-flex justify-content-between">Aadhaar card
+        {% if data.adhar_photo %}<a href="{{ data.adhar_photo.url }}" target="_blank" class="btn btn-sm btn-outline-success">View</a>{% else %}<span class="text-danger">Not uploaded</span>{% endif %}</li>
+      <li class="list-group-item d-flex justify-content-between">High school marksheet
+        {% if data.hs_marksheet %}<a href="{{ data.hs_marksheet.url }}" target="_blank" class="btn btn-sm btn-outline-success">View</a>{% else %}<span class="text-danger">Not uploaded</span>{% endif %}</li>
+      <li class="list-group-item d-flex justify-content-between">Intermediate marksheet
+        {% if data.inter_marksheet %}<a href="{{ data.inter_marksheet.url }}" target="_blank" class="btn btn-sm btn-outline-success">View</a>{% else %}<span class="text-danger">Not uploaded</span>{% endif %}</li>
+      <li class="list-group-item d-flex justify-content-between">Signature
+        {% if data.sign %}<a href="{{ data.sign.url }}" target="_blank" class="btn btn-sm btn-outline-success">View</a>{% else %}<span class="text-danger">Not uploaded</span>{% endif %}</li>
+    </ul>
+
+    <div class="d-flex gap-2 flex-wrap">
+      <form method="post" action="{% url 'verify' data.emailaddress %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">✔ Approve</button>
+      </form>
+      <form method="post" action="{% url 'reject' data.emailaddress %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">✖ Reject</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
